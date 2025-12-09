@@ -1,0 +1,258 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 30% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 20 25% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 20 25% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 35 100% 65%;
+    --primary-foreground: 20 30% 8%;
+
+    --secondary: 20 20% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 20 15% 25%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 40 90% 60%;
+    --accent-foreground: 20 30% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 20 20% 20%;
+    --input: 20 15% 15%;
+    --ring: 35 100% 65%;
+
+    --radius: 0.5rem;
+
+    --glass-opacity: 0.1;
+    --glass-blur: 10px;
+    --glow-primary: #ffb366;
+    --glow-secondary: #ff8c42;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, #1a0f0a 0%, #2d1b0f 50%, #1a0f0a 100%);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-lg bg-white/10 border border-white/20 rounded-2xl;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-lg bg-black/20 border border-white/10 rounded-2xl;
+  }
+
+  .glass-sm {
+    @apply backdrop-blur-md bg-white/5 border border-white/15 rounded-xl;
+  }
+
+  .glow-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500;
+    text-shadow: 0 0 20px rgba(255, 179, 102, 0.6);
+  }
+
+  .glow-sm {
+    @apply text-orange-300;
+    text-shadow: 0 0 10px rgba(255, 179, 102, 0.4);
+  }
+
+  .hero-image {
+    width: 550px;
+    height: 500px;
+  }
+
+  @media (max-width: 768px) {
+    .hero-image {
+      width: 550px;
+      height: 750px;
+    }
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 179, 102, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 179, 102, 0.8);
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rotate-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(100px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in-up {
+  animation: slide-in-up 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out;
+}
+
+.animate-rotate-glow {
+  animation: rotate-glow 3s linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s infinite;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 179, 102, 0.3),
+    transparent
+  );
+  background-size: 1000px 100%;
+}
+
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 179, 102, 0.4);
+  border-radius: 5px;
+  backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 179, 102, 0.6);
+}
